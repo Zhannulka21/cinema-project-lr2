@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог фильмов</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Каталог фильмов</h1>
+    <a href="/add" class="btn">Добавить фильм</a>
+    
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Год</th>
+            <th>Жанр</th>
+            <th>Действия</th>
+        </tr>
+        <!-- Этот цикл берет данные из базы и создает строки таблицы -->
+        <% movies.forEach(movie => { %>
+            <tr>
+                <td><%= movie.id %></td>
+                <td><%= movie.title %></td>
+                <td><%= movie.year %></td>
+                <td><%= movie.genre_name || 'Не указан' %></td>
+                <td>
+                    <a href="/movie/<%= movie.id %>">Просмотр</a> | 
+                    <a href="/edit/<%= movie.id %>">Изменить</a> |
+                    <!-- Форма для удаления -->
+                    <form action="/delete/<%= movie.id %>" method="POST" style="display:inline;">
+                        <button type="submit" onclick="return confirm('Вы уверены, что хотите удалить этот фильм?')">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        <% }) %>
+    </table>
+</body>
+</html>

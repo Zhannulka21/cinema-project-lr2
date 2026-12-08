@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить фильм</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Добавить фильм</h1>
+    <a href="/">Назад в каталог</a>
+    
+    <!-- Блок вывода ошибок валидации -->
+    <% if (errors && errors.length > 0) { %>
+        <div class="errors">
+            <ul>
+                <% errors.forEach(error => { %>
+                    <li><%= error %></li>
+                <% }) %>
+            </ul>
+        </div>
+    <% } %>
+
+    <!-- Форма отправляет данные методом POST на адрес /add -->
+    <form action="/add" method="POST" style="margin-top: 20px;">
+        <label>Название фильма:</label>
+
+        <!-- value="<%= data.title || '' %>" нужен, чтобы при ошибке введенный текст не пропадал -->
+        <input type="text" name="title" value="<%= data.title || '' %>">
+
+        
+        <label>Год выпуска:</label>
+
+        <input type="number" name="year" value="<%= data.year || '' %>">
+
+        
+        <label>Жанр:</label>
+
+        <select name="genre_id">
+            <option value="">Выберите жанр</option>
+            <!-- Цикл выводит жанры из базы данных -->
+            <% genres.forEach(genre => { %>
+                <option value="<%= genre.id %>" <%= data.genre_id == genre.id ? 'selected' : '' %>>
+                    <%= genre.name %>
+                </option>
+            <% }) %>
+        </select>
+
+        
+        <button type="submit" class="btn">Сохранить фильм</button>
+    </form>
+</body>
+</html>

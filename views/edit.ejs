@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать фильм</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Редактировать фильм</h1>
+    <a href="/">Назад в каталог</a>
+
+    <!-- Блок вывода ошибок (если ввели пустое название и т.д.) -->
+    <% if (errors && errors.length > 0) { %>
+        <div class="errors">
+            <ul>
+                <% errors.forEach(error => { %>
+                    <li><%= error %></li>
+                <% }) %>
+            </ul>
+        </div>
+    <% } %>
+
+    <!-- Форма отправляет данные методом POST на адрес /edit/айди_фильма -->
+    <form action="/edit/<%= movie.id %>" method="POST" style="margin-top: 20px;">
+        
+        <label>Название фильма:</label>
+
+        <!-- Значение value берется из базы данных (movie.title) -->
+        <input type="text" name="title" value="<%= movie.title %>">
+
+        
+        <label>Год выпуска:</label>
+
+        <input type="number" name="year" value="<%= movie.year %>">
+
+        
+        <label>Жанр:</label>
+
+        <select name="genre_id">
+            <option value="">Выберите жанр</option>
+            <% genres.forEach(genre => { %>
+                <!-- Проверяем, совпадает ли жанр из списка с жанром фильма, чтобы выделить его -->
+                <option value="<%= genre.id %>" <%= movie.genre_id == genre.id ? 'selected' : '' %>>
+                    <%= genre.name %>
+                </option>
+            <% }) %>
+        </select>
+
+        
+        <button type="submit" class="btn">Обновить данные</button>
+    </form>
+</body>
+</html>

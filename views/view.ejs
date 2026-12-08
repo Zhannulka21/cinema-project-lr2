@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать фильм</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Редактировать фильм</h1>
+    <a href="/">Назад в каталог</a>
+
+    <% if (errors && errors.length > 0) { %>
+        <div class="errors">
+            <ul>
+                <% errors.forEach(error => { %>
+                    <li><%= error %></li>
+                <% }) %>
+            </ul>
+        </div>
+    <% } %>
+
+    <form action="/edit/<%= movie.id %>" method="POST" style="margin-top: 20px;">
+        <label>Название фильма:</label>
+
+        <input type="text" name="title" value="<%= movie.title %>">
+
+        
+        <label>Год выпуска:</label>
+
+        <input type="number" name="year" value="<%= movie.year %>">
+
+        
+        <label>Жанр:</label>
+
+        <select name="genre_id">
+            <option value="">Выберите жанр</option>
+            <% genres.forEach(genre => { %>
+                <option value="<%= genre.id %>" <%= movie.genre_id == genre.id ? 'selected' : '' %>>
+                    <%= genre.name %>
+                </option>
+            <% }) %>
+        </select>
+
+        
+        <button type="submit" class="btn">Обновить</button>
+    </form>
+</body>
+</html>
