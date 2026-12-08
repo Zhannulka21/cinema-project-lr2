@@ -1,0 +1,10 @@
+body { font-family: sans-serif; margin: 20px; background-color: #f9f9f9; }
+table { border-collapse: collapse; width: 100%; margin-top: 15px; background: white; }
+th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+th { background-color: #eaeaea; }
+.btn { display: inline-block; padding: 10px 15px; background: #28a745; color: white; text-decoration: none; border: none; cursor: pointer; border-radius: 4px; font-size: 16px;}
+.btn:hover { background: #218838; }
+.errors { color: #721c24; border: 1px solid #f5c6cb; padding: 10px; margin-bottom: 15px; background: #f8d7da; border-radius: 4px;}
+.movie-card { border: 1px solid #ccc; padding: 20px; max-width: 400px; background: white; border-radius: 8px;}
+button[type="submit"] { background: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px;}
+form[action^="/edit"] button { background: #007bff; padding: 10px 15px; font-size: 16px;}
