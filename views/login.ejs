@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Вход</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Авторизация</h1>
+  <a href="/">Назад в каталог</a>
+
+  <% if (flash) { %>
+    <div class="<%= flash.type === 'error' ? 'errors' : 'success' %>"><%= flash.text %></div>
+  <% } %>
+
+  <form action="/login" method="POST" style="margin-top: 20px;">
+    <label>Логин или Email:</label>
+    <input type="text" name="identifier" required>
+
+    <label>Пароль:</label>
+    <input type="password" name="password" required>
+
+    <button type="submit">Войти</button>
+  </form>
+  <p>Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+</body>
+</html>
