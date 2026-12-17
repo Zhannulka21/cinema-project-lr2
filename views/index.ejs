@@ -1,39 +1,56 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Каталог фильмов</title>
-    <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8">
+  <title>Каталог фильмов</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <header style="display:flex; justify-content:space-between; align-items:center;">
     <h1>Каталог фильмов</h1>
-    <a href="/add" class="btn">Добавить фильм</a>
-    
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>Название</th>
-            <th>Год</th>
-            <th>Жанр</th>
-            <th>Действия</th>
-        </tr>
-        <!-- Этот цикл берет данные из базы и создает строки таблицы -->
-        <% movies.forEach(movie => { %>
-            <tr>
-                <td><%= movie.id %></td>
-                <td><%= movie.title %></td>
-                <td><%= movie.year %></td>
-                <td><%= movie.genre_name || 'Не указан' %></td>
-                <td>
-                    <a href="/movie/<%= movie.id %>">Просмотр</a> | 
-                    <a href="/edit/<%= movie.id %>">Изменить</a> |
-                    <!-- Форма для удаления -->
-                    <form action="/delete/<%= movie.id %>" method="POST" style="display:inline;">
-                        <button type="submit" onclick="return confirm('Вы уверены, что хотите удалить этот фильм?')">Удалить</button>
-                    </form>
-                </td>
-            </tr>
-        <% }) %>
-    </table>
+    <div>
+      <% if (currentUser) { %>
+        <span><%= currentUser.full_name %> (<%= currentUser.role %>)</span>
+        <% if (currentUser.role === 'ADMIN') { %>
+          | <a href="/admin">Админ-панель</a>
+          | <a href="/add">Добавить фильм</a>
+        <% } else { %>
+          | <a href="/my-list">Мой список просмотра</a>
+        <% } %>
+        <form action="/logout" method="POST" style="display:inline;">
+          <button type="submit">Выйти</button>
+        </form>
+        <% } else { %>
+        <a href="/login">Вход</a> | <a href="/register">Регистрация</a>
+      <% } %>
+    </div>
+  </header>
+
+  <% if (flash) { %>
+    <div class="<%= flash.type === 'error' ? 'errors' : 'success' %>"><%= flash.text %></div>
+  <% } %>
+
+  <table border="1" cellpadding="6" style="margin-top:15px; width:100%;">
+    <tr>
+      <th>ID</th><th>Название</th><th>Год</th><th>Жанр</th><th>Действия</th>
+    </tr>
+    <% movies.forEach(movie => { %>
+      <tr>
+        <td><%= movie.id %></td>
+        <td><a href="/movie/<%= movie.id %>"><%= movie.title %></a></td>
+        <td><%= movie.year %></td>
+        <td><%= movie.genre_name || '—' %></td>
+        <td>
+          <% if (currentUser && currentUser.role === 'ADMIN') { %>
+            <a href="/edit/<%= movie.id %>">Редактировать</a>
+            <form action="/delete/<%= movie.id %>" method="POST" style="display:inline;">
+              <button type="submit" onclick="return confirm('Удалить фильм?')">Удалить</button>
+            </form>
+          <% } %>
+          <a href="/movie/<%= movie.id %>">Подробнее</a>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
 </body>
 </html>

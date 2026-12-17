@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Админ-панель</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Админ-панель</h1>
+  <p>
+    Администратор: <strong><%= currentUser.full_name %></strong> |
+    <a href="/">Каталог фильмов</a> |
+    <a href="/add">Добавить фильм</a> |
+    <form action="/logout" method="POST" style="display:inline;">
+      <button type="submit">Выйти</button>
+    </form>
+  </p>
+
+  <% if (flash) { %>
+    <div class="<%= flash.type === 'error' ? 'errors' : 'success' %>"><%= flash.text %></div>
+  <% } %>
+
+  <h3>Все записи пользователей (списки просмотра)</h3>
+  <% if (items.length === 0) { %>
+    <p>Записей пока нет.</p>
+  <% } else { %>
+    <table border="1" cellpadding="6" style="width:100%;">
+      <tr>
+        <th>ID</th><th>Пользователь</th><th>Email</th><th>Фильм</th><th>Заметка</th><th>Статус</th><th>Изменить статус</th>
+      </tr>
+      <% items.forEach(item => { %>
+        <tr>
+          <td><%= item.id %></td>
+          <td><%= item.full_name %> (<%= item.login %>)</td>
+          <td><%= item.email %></td>
+          <td><%= item.title %> (<%= item.year %>)</td>
+          <td><%= item.note %></td>
+          <td><%= item.status %></td>
+          <td>
+            <form action="/admin/watchlist/<%= item.id %>/status" method="POST">
+              <select name="status">
+                <option value="NEW" <%= item.status === 'NEW' ? 'selected' : '' %>>NEW</option>
+                <option value="IN_PROGRESS" <%= item.status === 'IN_PROGRESS' ? 'selected' : '' %>>IN_PROGRESS</option>
+                <option value="DONE" <%= item.status === 'DONE' ? 'selected' : '' %>>DONE</option>
+              </select>
+              <button type="submit">Обновить</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</body>
+</html>
