@@ -1,48 +1,31 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Редактировать фильм</title>
-    <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8">
+  <title><%= movie.title %></title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>Редактировать фильм</h1>
-    <a href="/">Назад в каталог</a>
+  <h1><%= movie.title %></h1>
+  <p>Год выпуска: <%= movie.year %></p>
+  <p>Жанр: <%= movie.genre_name || '—' %></p>
+  <a href="/">Назад в каталог</a>
 
-    <% if (errors && errors.length > 0) { %>
-        <div class="errors">
-            <ul>
-                <% errors.forEach(error => { %>
-                    <li><%= error %></li>
-                <% }) %>
-            </ul>
-        </div>
-    <% } %>
+  <% if (flash) { %>
+    <div class="<%= flash.type === 'error' ? 'errors' : 'success' %>"><%= flash.text %></div>
+  <% } %>
 
-    <form action="/edit/<%= movie.id %>" method="POST" style="margin-top: 20px;">
-        <label>Название фильма:</label>
-
-        <input type="text" name="title" value="<%= movie.title %>">
-
-        
-        <label>Год выпуска:</label>
-
-        <input type="number" name="year" value="<%= movie.year %>">
-
-        
-        <label>Жанр:</label>
-
-        <select name="genre_id">
-            <option value="">Выберите жанр</option>
-            <% genres.forEach(genre => { %>
-                <option value="<%= genre.id %>" <%= movie.genre_id == genre.id ? 'selected' : '' %>>
-                    <%= genre.name %>
-                </option>
-            <% }) %>
-        </select>
-
-        
-        <button type="submit" class="btn">Обновить</button>
+  <% if (currentUser && currentUser.role === 'USER') { %>
+    <hr>
+    <h3>Добавить в мой список просмотра</h3>
+    <form action="/my-list/add" method="POST">
+      <input type="hidden" name="movie_id" value="<%= movie.id %>">
+      <label>Заметка:</label>
+      <input type="text" name="note" placeholder="Например: посмотреть в выходные">
+      <button type="submit">Добавить в список</button>
     </form>
+  <% } else if (!currentUser) { %>
+    <p><a href="/login">Войдите</a> как пользователь, чтобы добавить фильм в список.</p>
+  <% } %>
 </body>
 </html>

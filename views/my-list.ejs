@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мой список просмотра</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Мой список просмотра</h1>
+  <p>
+    Пользователь: <strong><%= currentUser.full_name %></strong> (роль: <%= currentUser.role %>) |
+    <a href="/">Каталог фильмов</a> |
+    <form action="/logout" method="POST" style="display:inline;">
+      <button type="submit">Выйти</button>
+    </form>
+  </p>
+
+  <% if (flash) { %>
+    <div class="<%= flash.type === 'error' ? 'errors' : 'success' %>"><%= flash.text %></div>
+  <% } %>
+
+  <h3>Добавить фильм в список</h3>
+  <form action="/my-list/add" method="POST">
+    <label>Фильм:</label>
+    <select name="movie_id" required>
+      <% movies.forEach(m => { %>
+        <option value="<%= m.id %>"><%= m.title %> (<%= m.year %>)</option>
+      <% }) %>
+    </select>
+    <label>Заметка:</label>
+    <input type="text" name="note">
+    <button type="submit">Добавить</button>
+  </form>
+
+  <h3>Мои записи</h3>
+  <% if (items.length === 0) { %>
+    <p>Список пуст.</p>
+  <% } else { %>
+    <table border="1" cellpadding="6" style="width:100%;">
+      <tr>
+        <th>ID</th><th>Фильм</th><th>Год</th><th>Статус</th><th>Заметка</th><th>Действия</th>
+      </tr>
+      <% items.forEach(item => { %>
+        <tr>
+          <td><%= item.id %></td>
+          <td><a href="/movie/<%= item.movie_id %>"><%= item.title %></a></td>
+          <td><%= item.year %></td>
+          <td><%= item.status %></td>
+          <td><%= item.note %></td>
+          <td>
+            <a href="/my-list/<%= item.id %>/edit">Изменить</a>
+            <form action="/my-list/<%= item.id %>/delete" method="POST" style="display:inline;">
+              <button type="submit" onclick="return confirm('Удалить из списка?')">Удалить</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</body>
+</html>

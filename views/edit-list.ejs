@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Редактировать запись</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Редактировать запись №<%= item.id %></h1>
+  <p>Фильм: <strong><%= item.title %> (<%= item.year %>)</strong></p>
+  <a href="/my-list">Назад к моему списку</a>
+
+  <form action="/my-list/<%= item.id %>/edit" method="POST" style="margin-top:20px;">
+    <label>Статус:</label>
+    <select name="status">
+      <option value="NEW" <%= item.status === 'NEW' ? 'selected' : '' %>>NEW — Запланирован</option>
+      <option value="IN_PROGRESS" <%= item.status === 'IN_PROGRESS' ? 'selected' : '' %>>IN_PROGRESS — Смотрю</option>
+      <option value="DONE" <%= item.status === 'DONE' ? 'selected' : '' %>>DONE — Просмотрен</option>
+    </select>
+
+    <label>Заметка:</label>
+    <input type="text" name="note" value="<%= item.note %>">
+
+    <button type="submit">Сохранить</button>
+  </form>
+</body>
+</html>
